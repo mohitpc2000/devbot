@@ -1,0 +1,7 @@
+Authentication Flow
+
+Users authenticate via JWT tokens. On login, the server validates credentials against the database, generates a signed JWT with a 24-hour expiry, and returns it to the client. The client stores the token in localStorage and sends it in the Authorization header on every subsequent request.
+
+Token refresh happens automatically 5 minutes before expiry. If the refresh fails, the user is redirected to the login page. Passwords are hashed using bcrypt with a salt round of 12.
+
+Admin users have an additional TOTP (two-factor) requirement enforced at login.
