@@ -1,9 +1,0 @@
-Deployment Process
-
-All deployments go through GitHub Actions. Merging to main triggers a CI pipeline: lint, tests, build Docker image, push to ECR, deploy to ECS.
-
-Production deployments require approval from one senior engineer. Hotfixes can bypass this with two approvals. Never deploy on Fridays.
-
-Rollbacks are done via the ECS console by switching the active task definition to the previous version. Average rollback time is under 2 minutes.
-
-Environment variables are managed in AWS Parameter Store, not in the repo.

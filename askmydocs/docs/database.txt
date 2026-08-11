@@ -1,7 +1,0 @@
-Database Architecture
-
-We use PostgreSQL as the primary database. The main tables are users, orders, products, and audit_logs. All tables have created_at and updated_at timestamps managed by triggers.
-
-Connection pooling is handled by PgBouncer with a max pool size of 20. Migrations are managed with Alembic. Never run raw SQL in production — always go through the ORM layer (SQLAlchemy).
-
-Backups run daily at 2am UTC and are stored in S3 for 30 days. To restore a backup, contact the DevOps team.
